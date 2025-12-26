@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Encoder AV | Professional Audio Solutions</title>
+    <!-- Importing the same tech-focused fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            /* Encoder AV Brand Colors - Matching Video Page */
+            --bg-dark: #0a0a0a;
+            --bg-card: #141414;
+            --accent: #00f2ea; /* Neon Cyan */
+            --accent-dim: #007d79;
+            --text-main: #ffffff;
+            --text-muted: #888888;
+            --border-color: #333333;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, .brand {
+            font-family: 'Rajdhani', sans-serif;
+            text-transform: uppercase;
+        }
+
+        /* --- Navigation --- */
+        nav {
+            background: rgba(10, 10, 10, 0.95);
+            padding: 20px 5%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .brand {
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: var(--text-main);
+        }
+
+        .brand span {
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: var(--text-main);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .cta-btn {
+            padding: 10px 25px;
+            background: transparent;
+            border: 1px solid var(--accent);
+            color: var(--accent);
+            text-transform: uppercase;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .cta-btn:hover {
+            background: var(--accent);
+            color: #000;
+            box-shadow: 0 0 15px rgba(0, 242, 234, 0.4);
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            height: 80vh;
+            /* Audio-focused background image */
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.8)), url('https://images.unsplash.com/photo-1470225620780-dba8ba36b745?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+            margin-top: 60px;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            text-shadow: 0 0 20px rgba(0,0,0,0.8);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            color: #ccc;
+            margin-bottom: 40px;
+        }
+
+        /* --- Products Section --- */
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin: 80px 0 60px;
+        }
+
+        .section-title span {
+            border-bottom: 3px solid var(--accent);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            margin-bottom: 100px;
+        }
+
+        .product-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+            transition: transform 0.3s, border-color 0.3s;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent);
+        }
+
+        .card-image {
+            height: 250px;
+            width: 100%;
+            object-fit: cover;
+            filter: grayscale(40%);
+            transition: filter 0.3s;
+        }
+
+        .product-card:hover .card-image {
+            filter: grayscale(0%);
+        }
+
+        .card-content {
+            padding: 30px;
+        }
+
+        .card-content h3 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            color: var(--accent);
+        }
+
+        .card-content ul {
+            list-style: none;
+            margin-top: 15px;
+        }
+
+        .card-content li {
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            color: var(--text-muted);
+        }
+
+        .card-content li::before {
+            content: '■';
+            color: var(--accent);
+            font-size: 10px;
+            margin-right: 10px;
+        }
+
+        /* --- Audio Specs Table --- */
+        .specs-section {
+            background: #111;
+            padding: 80px 0;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .specs-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 40px;
+        }
+
+        .specs-table th, .specs-table td {
+            text-align: left;
+            padding: 20px;
+            border-bottom: 1px solid #333;
+        }
+
+        .specs-table th {
+            color: var(--accent);
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+        }
+
+        .specs-table tr:hover {
+            background: rgba(0, 242, 234, 0.05);
+        }
+
+        .tag {
+            display: inline-block;
+            background: #222;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            color: #fff;
+            margin-right: 5px;
+            border: 1px solid #444;
+        }
+
+        /* --- Footer --- */
+        footer {
+            background: #000;
+            padding: 50px 20px;
+            text-align: center;
+            border-top: 1px solid var(--border-color);
+            margin-top: 50px;
+        }
+
+        footer p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* --- Mobile Responsive --- */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .nav-links { display: none; }
+            .brand { font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="brand">ENCODER<span>AV</span></div>
+        <div class="nav-links">
+            <a href="index.html">Video / LED</a>
+            <a href="#" style="color:var(--accent);">Audio Solutions</a>
+            <a href="#inventory">Inventory</a>
+            <a href="#specs">Tech Specs</a>
+        </div>
+        <button class="cta-btn">Get Audio Quote</button>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>High-Fidelity<br>Audio Systems</h1>
+        <p>Concert-grade Line Arrays, Digital Processing, and RF Management for flawless live sound.</p>
+        <a href="#inventory" class="cta-btn" style="background: var(--accent); color: #000; text-decoration: none;">View Audio Gear</a>
+    </section>
+
+    <!-- Audio Categories -->
+    <section id="inventory" class="container">
+        <h2 class="section-title"><span>Audio Inventory</span></h2>
+        
+        <div class="product-grid">
+            
+            <!-- Category 1: PA / Line Array -->
+            <div class="product-card">
+                <!-- Image of Concert Speaker Array -->
+                <img src="https://images.unsplash.com/photo-1514525253440-b393452e8d26?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Line Array System" class="card-image">
+                <div class="card-content">
+                    <h3>Line Array Systems</h3>
+                    <p>Powerful long-throw systems designed for large venues and outdoor festivals. Scalable configurations to ensure even sound coverage.</p>
+                    <ul>
+                        <li>Full-Size & Compact Arrays (8", 10", 12")</li>
+                        <li>High SPL Output</li>
+                        <li>Cardioid Subwoofer Setups</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Category 2: Consoles -->
+            <div class="product-card">
+                <!-- Image of Digital Mixer Faders -->
+                <img src="https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Digital Mixing Console" class="card-image">
+                <div class="card-content">
+                    <h3>Mixing Consoles</h3>
+                    <p>Industry-standard digital control surfaces. From 16-channel breakout room mixers to 96-channel stadium consoles.</p>
+                    <ul>
+                        <li>Digital Desks (Yamaha, Allen & Heath)</li>
+                        <li>Dante / MADI Networking</li>
+                        <li>Multi-Track Recording Capable</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Category 3: Wireless -->
+            <div class="product-card">
+                <!-- Image of Performance Mic -->
+                <img src="https://images.unsplash.com/photo-1525201548942-d8732f6617a0?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Wireless Microphones" class="card-image">
+                <div class="card-content">
+                    <h3>Wireless & Microphones</h3>
+                    <p>Crystal clear input sources with robust RF stability. Our inventory includes premium capsules for vocals and instruments.</p>
+                    <ul>
+                        <li>Handheld & Lavalier Systems (Shure/Sennheiser)</li>
+                        <li>RF Antenna Distribution</li>
+                        <li>In-Ear Monitor (IEM) Systems</li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Audio Specs Table -->
+    <section id="specs" class="specs-section">
+        <div class="container">
+            <h2 class="section-title"><span>Technical Capabilities</span></h2>
+            <p style="text-align: center; color: var(--text-muted); margin-bottom: 40px;">Select gear based on venue capacity and acoustic requirements.</p>
+
+            <table class="specs-table">
+                <thead>
+                    <tr>
+                        <th>Equipment Class</th>
+                        <th>Capacity / Range</th>
+                        <th>Key Specs</th>
+                        <th>Ideal Application</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><span class="tag">Large Format Array</span></td>
+                        <td>2000+ Audience</td>
+                        <td>Max SPL: 145dB+</td>
+                        <td>Festivals, Stadiums, Outdoor Events</td>
+                    </tr>
+                    <tr>
+                        <td><span class="tag">Compact Line Array</span></td>
+                        <td>500 - 2000 Audience</td>
+                        <td>Wide Dispersion (100° H)</td>
+                        <td>Ballrooms, Corporate Galas, Theaters</td>
+                    </tr>
+                    <tr>
+                        <td><span class="tag">Point Source PA</span></td>
+                        <td>50 - 400 Audience</td>
+                        <td>Active / Self-Powered</td>
+                        <td>Breakout Rooms, Weddings, DJ Monitoring</td>
+                    </tr>
+                    <tr>
+                        <td><span class="tag">Wireless RF</span></td>
+                        <td>100m Range</td>
+                        <td>Digital Encryption / Low Latency</td>
+                        <td>Presentations, Live Vocals, Roving Reporters</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Contact / Footer -->
+    <footer>
+        <div class="brand">ENCODER<span>AV</span></div>
+        <p style="margin-top: 15px;">Audio Visual Production Specialists</p>
+        <p>&copy; 2025 Encoder AV. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
